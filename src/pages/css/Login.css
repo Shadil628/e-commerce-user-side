@@ -46,7 +46,7 @@
     background: #ffffff;
     border-radius: 22px;
 
-    overflow: visible;
+    overflow: hidden;
 
     box-shadow:
         0 30px 80px rgba(0, 0, 0, 0.28),
@@ -270,7 +270,9 @@
 }
 
 
-/* HEADING */
+/* ===================================
+   HEADING
+=================================== */
 
 .login-heading {
     margin-bottom: 32px;
@@ -344,7 +346,12 @@
     transform: translateY(-2px);
 }
 
+
+/* INPUT ICON */
+
 .input-icon {
+    flex: 0 0 20px;
+
     width: 20px;
     height: 20px;
 
@@ -362,7 +369,13 @@
     height: 19px;
 }
 
+
+/* INPUT */
+
 .login-input-wrapper input {
+    flex: 1;
+    min-width: 0;
+
     width: 100%;
     height: 100%;
 
@@ -382,80 +395,83 @@
 }
 
 
-
 /* ===================================
-   PASSWORD SHOW / HIDE
+   PASSWORD SHOW / HIDE EYE BUTTON
 =================================== */
 
+.login-input-wrapper input {
+    padding-right: 48px;
+    box-sizing: border-box;
+}
+
+/* EYE BUTTON */
+
 .login-input-wrapper .password-toggle {
-    position: relative;
-    flex: 0 0 auto;
+    position: absolute;
+
+    right: 12px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 32px;
+    height: 32px;
+
+    padding: 0;
+    margin: 0;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    min-width: 55px;
-    height: 100%;
-
-    margin: 0 12px 0 0;
-    padding: 0 5px;
+    background: transparent;
 
     color: #174D38;
-    -webkit-text-fill-color: #174D38;
 
-    font-size: 10px;
-    font-weight: 900;
-    letter-spacing: 0.8px;
-
-    background: transparent;
     border: none;
-    outline: none;
+    border-radius: 6px;
+
     box-shadow: none;
 
     cursor: pointer;
-    z-index: 2;
+    z-index: 3;
 
     transition:
-        color 0.3s ease,
-        transform 0.25s ease,
-        opacity 0.25s ease;
+        color 0.25s ease,
+        background 0.25s ease,
+        transform 0.25s ease;
 }
+
+/* EYE ICON */
+
+.login-input-wrapper .password-toggle svg {
+    width: 19px;
+    height: 19px;
+}
+
+/* HOVER */
 
 .login-input-wrapper .password-toggle:hover {
+    background: rgba(23, 77, 56, 0.09);
+
     color: #4D1717;
-    -webkit-text-fill-color: #4D1717;
-    transform: scale(1.08);
+
+    transform: translateY(-50%) scale(1.08);
+
+    box-shadow: none;
 }
+
+/* CLICK */
 
 .login-input-wrapper .password-toggle:active {
-    transform: scale(0.92);
+    transform: translateY(-50%) scale(0.92);
 }
 
-/* Smooth SHOW / HIDE text animation */
+/* FOCUS */
 
-.password-toggle span {
-    display: inline-block;
-    animation: passwordTextEnter 0.25s ease;
-}
-
-@keyframes passwordTextEnter {
-    from {
-        opacity: 0;
-        transform: translateY(4px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* Input layout */
-
-.login-input-wrapper input {
-    flex: 1;
-    min-width: 0;
+.login-input-wrapper .password-toggle:focus-visible {
+    outline: 2px solid #174D38;
+    outline-offset: 2px;
 }
 
 
@@ -694,6 +710,7 @@
 =================================== */
 
 @media (max-width: 900px) {
+
     .login-card {
         max-width: 760px;
         min-height: 520px;
@@ -722,6 +739,7 @@
 =================================== */
 
 @media (max-width: 650px) {
+
     .login-page {
         padding: 20px 14px;
         align-items: flex-start;
@@ -813,9 +831,12 @@
 }
 
 
-/* REDUCE MOTION FOR ACCESSIBILITY */
+/* ===================================
+   REDUCE MOTION FOR ACCESSIBILITY
+=================================== */
 
 @media (prefers-reduced-motion: reduce) {
+
     .login-card,
     .welcome-content,
     .login-form-container,
@@ -830,4 +851,158 @@
     .login-back-home {
         transition: none !important;
     }
+}
+/* FORCE PASSWORD BUTTON TO SHOW ONLY EYE ICON */
+
+.login-input-wrapper .password-toggle {
+    font-size: 0 !important;
+    letter-spacing: 0 !important;
+    -webkit-text-fill-color: transparent !important;
+    text-indent: 0 !important;
+}
+
+.login-input-wrapper .password-toggle span {
+    display: none !important;
+}
+
+.login-input-wrapper .password-toggle svg {
+    display: block !important;
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    stroke: #174D38;
+}
+/* Remove old SHOW / HIDE text */
+.login-input-wrapper .password-toggle::before,
+.login-input-wrapper .password-toggle::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* Password toggle button */
+.login-input-wrapper .password-toggle {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 32px;
+    height: 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    background: transparent;
+    color: #174D38;
+
+    cursor: pointer;
+    padding: 0;
+    font-size: 0;
+}
+
+/* Eye icon */
+.login-input-wrapper .password-toggle svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+    stroke: #174D38;
+}
+.password-toggle {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+    margin: 0;
+
+    border: none;
+    background: transparent;
+    color: #174D38;
+
+    cursor: pointer;
+    z-index: 10;
+    transition: background 0.2s ease;
+}
+
+.password-toggle svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+    pointer-events: none;
+    transition: transform 0.2s ease;
+}
+
+.password-toggle:hover svg {
+    transform: scale(1.12);
+}
+
+.password-toggle:active {
+    transform: translateY(-50%);
+}
+
+.password-toggle:active svg {
+    transform: scale(0.92);
+}
+/* PASSWORD INPUT WRAPPER */
+.login-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+/* PASSWORD INPUT */
+.login-input-wrapper input {
+    width: 100%;
+    padding-right: 55px;
+}
+
+/* EYE BUTTON */
+.password-toggle {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+    margin: 0;
+
+    border: none;
+    background: transparent;
+
+    color: #174D38;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.password-toggle svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+    pointer-events: none;
+}
+
+.password-toggle:hover svg {
+    transform: scale(1.1);
+}
+
+.password-toggle:active {
+    transform: translateY(-50%);
 }

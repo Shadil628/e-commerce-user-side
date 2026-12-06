@@ -40,7 +40,7 @@ function Navbar() {
 
             <div className="navbar-links">
 
-                <Link to="" className="nav-link">
+                <Link to="/" className="nav-link">
                     Discover
                 </Link>
 

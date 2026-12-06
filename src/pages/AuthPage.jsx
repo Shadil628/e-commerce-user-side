@@ -157,16 +157,13 @@ function AuthPage() {
                                 />
                             </div>
 
+
                             <div className="auth-input-group">
                                 <label>Password</label>
 
                                 <div className="auth-password-field">
                                     <input
-                                        type={
-                                            showLoginPassword
-                                                ? "text"
-                                                : "password"
-                                        }
+                                        type={showLoginPassword ? "text" : "password"}
                                         name="password"
                                         value={loginForm.password}
                                         onChange={handleLoginChange}
@@ -177,14 +174,36 @@ function AuthPage() {
 
                                     <button
                                         type="button"
-                                        onClick={() =>
-                                            setShowLoginPassword(!showLoginPassword)
-                                        }
+                                        className="auth-password-toggle"
+                                        onClick={() => setShowLoginPassword(prev => !prev)}
+                                        aria-label={showLoginPassword ? "Hide password" : "Show password"}
                                     >
-                                        {showLoginPassword ? "HIDE" : "SHOW"}
+                                        {showLoginPassword ? (
+                                            // Eye with slash
+                                            <svg viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor"
+                                                strokeWidth="1.8"
+                                                strokeLinecap="round"
+                                                strokeLinejoin="round">
+                                                <path d="M3 3l18 18" />
+                                                <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8" />
+                                                <path d="M9.9 5.2A11 11 0 0 1 12 5c5 0 9 7 9 7" />
+                                            </svg>
+                                        ) : (
+                                            // Normal eye
+                                            <svg viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor"
+                                                strokeWidth="1.8"
+                                                strokeLinecap="round"
+                                                strokeLinejoin="round">
+                                                <path d="M2.5 12s3.5-7 9.5-7 9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z" />
+                                                <circle cx="12" cy="12" r="3" />
+                                            </svg>
+                                        )}
                                     </button>
                                 </div>
                             </div>
+
 
                             {error && !isRegister && (
                                 <div className="auth-error">{error}</div>
@@ -278,11 +297,26 @@ function AuthPage() {
 
                                     <button
                                         type="button"
-                                        onClick={() =>
-                                            setShowRegisterPassword(!showRegisterPassword)
-                                        }
+                                        className="auth-password-toggle"
+                                        onClick={() => setShowRegisterPassword(prev => !prev)}
+                                        aria-label={showRegisterPassword ? "Hide password" : "Show password"}
                                     >
-                                        {showRegisterPassword ? "HIDE" : "SHOW"}
+                                        {showRegisterPassword ? (
+                                            <svg viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" strokeWidth="1.8"
+                                                strokeLinecap="round" strokeLinejoin="round">
+                                                <path d="M3 3l18 18" />
+                                                <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8" />
+                                                <path d="M9.9 5.2A11 11 0 0 1 12 5c5 0 9 7 9 7" />
+                                            </svg>
+                                        ) : (
+                                            <svg viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" strokeWidth="1.8"
+                                                strokeLinecap="round" strokeLinejoin="round">
+                                                <path d="M2.5 12s3.5-7 9.5-7 9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z" />
+                                                <circle cx="12" cy="12" r="3" />
+                                            </svg>
+                                        )}
                                     </button>
                                 </div>
                             </div>
@@ -310,11 +344,26 @@ function AuthPage() {
 
                                     <button
                                         type="button"
-                                        onClick={() =>
-                                            setShowConfirmPassword(!showConfirmPassword)
-                                        }
+                                        className="auth-password-toggle"
+                                        onClick={() => setShowConfirmPassword(prev => !prev)}
+                                        aria-label={showConfirmPassword ? "Hide password" : "Show password"}
                                     >
-                                        {showConfirmPassword ? "HIDE" : "SHOW"}
+                                        {showConfirmPassword ? (
+                                            <svg viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" strokeWidth="1.8"
+                                                strokeLinecap="round" strokeLinejoin="round">
+                                                <path d="M3 3l18 18" />
+                                                <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8" />
+                                                <path d="M9.9 5.2A11 11 0 0 1 12 5c5 0 9 7 9 7" />
+                                            </svg>
+                                        ) : (
+                                            <svg viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" strokeWidth="1.8"
+                                                strokeLinecap="round" strokeLinejoin="round">
+                                                <path d="M2.5 12s3.5-7 9.5-7 9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z" />
+                                                <circle cx="12" cy="12" r="3" />
+                                            </svg>
+                                        )}
                                     </button>
                                 </div>
                             </div>
