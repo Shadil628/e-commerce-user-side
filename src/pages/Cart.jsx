@@ -14,7 +14,10 @@ function Cart() {
 
     // Calculate total price
     const total = cartItems.reduce(
-        (sum, item) => sum + item.price * item.quantity,
+        (sum, item) =>
+            item.isUnavailable
+                ? sum
+                : sum + item.price * item.quantity,
         0
     );
 
@@ -92,6 +95,12 @@ function Cart() {
 
                                     <h2>{item.title}</h2>
 
+                                    {item.isUnavailable && (
+                                        <p className="cart-unavailable">
+                                            Product Unavailable — This product is archived or no longer exists.
+                                        </p>
+                                    )}
+
                                     {/* SELECTED COLOUR */}
                                     {item.selectedColor && (
                                         <p className="cart-item-color">
@@ -115,7 +124,9 @@ function Cart() {
                                                 )
                                             }
                                             disabled={
-                                                item.quantity === 1 || isSaving
+                                                item.isUnavailable ||
+                                                item.quantity === 1 ||
+                                                isSaving
                                             }
                                         >
                                             −
@@ -132,6 +143,7 @@ function Cart() {
                                                 )
                                             }
                                             disabled={
+                                                item.isUnavailable ||
                                                 item.quantity >= item.stock ||
                                                 isSaving
                                             }
@@ -209,12 +221,21 @@ function Cart() {
                             </h3>
                         </div>
 
-                        <Link
-                            to="/checkout"
-                            className="checkout-button"
-                        >
-                            Buy Now ↗
-                        </Link>
+                        {cartItems.some((item) => item.isUnavailable) ? (
+                            <button
+                                className="checkout-button"
+                                disabled
+                            >
+                                Remove Unavailable Products
+                            </button>
+                        ) : (
+                            <Link
+                                to="/checkout"
+                                className="checkout-button"
+                            >
+                                Buy Now ↗
+                            </Link>
+                        )}
 
                         <p className="summary-note">
                             Thank you for shopping with MyStore.

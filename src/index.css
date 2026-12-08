@@ -5572,3 +5572,15 @@ img {
         transition-duration: 0.01ms !important;
     }
 }
+.cart-unavailable {
+    color: #c62828;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 8px 0;
+}
+
+.checkout-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}

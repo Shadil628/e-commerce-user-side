@@ -2,6 +2,7 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useSelector } from "react-redux";
 import { getCart, createCart, updateCart } from "../services/cartServices";
+import { getProducts } from "../services/productService"
 
 function useCart() {
     const queryClient = useQueryClient();
@@ -18,6 +19,10 @@ function useCart() {
             };
         },
         enabled: !!user
+    });
+    const { data: products = [], isLoading: isProductsLoading } = useQuery({
+        queryKey: ["products"],
+        queryFn: getProducts
     });
 
     const mutation = useMutation({
@@ -59,7 +64,7 @@ function useCart() {
 
             updatedItems = items.map((item) =>
                 item.id === product.id &&
-                (item.selectedColor || "") === selectedColor
+                    (item.selectedColor || "") === selectedColor
                     ? { ...item, quantity: item.quantity + 1 }
                     : item
             );
@@ -97,9 +102,9 @@ function useCart() {
 
         const updatedItems = items.map((item) =>
             item.id === id &&
-            (item.selectedColor || "") === selectedColor &&
-            quantity >= 1 &&
-            quantity <= item.stock
+                (item.selectedColor || "") === selectedColor &&
+                quantity >= 1 &&
+                quantity <= item.stock
                 ? { ...item, quantity }
                 : item
         );
@@ -108,10 +113,20 @@ function useCart() {
     };
 
     const clearCart = () => mutation.mutateAsync([]);
+    const updatedCartItems = (cart?.items || []).map((item) => {
+        const latestProduct = products.find(
+            (product) => String(product.id) === String(item.id)
+        );
 
+        return {
+            ...item,
+            isUnavailable:
+                !latestProduct || latestProduct.isArchived === true
+        };
+    });
     return {
-        cartItems: cart?.items || [],
-        isLoading,
+        cartItems: updatedCartItems,
+        isLoading: isLoading || isProductsLoading,
         addProduct,
         removeProduct,
         changeQuantity,

@@ -22,8 +22,11 @@ function Home() {
         queryKey: ["products"],
         queryFn: getProducts
     });
+    const activeProducts = products.filter(
+    (product) => product.isArchived !== true
+);
 
-    const filteredProducts = products
+    const filteredProducts = activeProducts
         .filter((product) => {
             const matchesSearch = product.title
                 .toLowerCase()

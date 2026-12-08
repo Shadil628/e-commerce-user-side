@@ -5,6 +5,8 @@ import useCart from "../hooks/useCart";
 import { removeFromWishlist } from "../redux/slices/wishlistSlice";
 import { useState, useCallback } from "react";
 import SuccessPopup from "../components/SuccessPopup";
+import { useQuery } from "@tanstack/react-query"
+import { getProducts } from "../services/productService";
 
 function Wishlist() {
     const dispatch = useDispatch();
@@ -14,6 +16,24 @@ function Wishlist() {
     const wishlistItems = useSelector(
         (state) => state.wishlist.items
     );
+    const {
+        data: products = [],
+        isLoading: isProductsLoading
+    } = useQuery({
+        queryKey: ["products"],
+        queryFn: getProducts
+    });
+    const updatedWishlistItems = wishlistItems.map((item) => {
+        const latestProduct = products.find(
+            (product) => String(product.id) === String(item.id)
+        );
+
+        return {
+            ...item,
+            isUnavailable:
+                !latestProduct || latestProduct.isArchived === true
+        };
+    });
     const [showPopup, setShowPopup] = useState(false);
     const [popupMessage, setPopupMessage] = useState("");
 
@@ -52,12 +72,12 @@ function Wishlist() {
                 </p>
 
                 <div className="wishlist-count">
-                    {wishlistItems.length} Saved Products
+                    {updatedWishlistItems.length} Saved Products
                 </div>
             </div>
 
             {/* EMPTY WISHLIST */}
-            {wishlistItems.length === 0 ? (
+            {updatedWishlistItems.length === 0 ? (
 
                 <div className="wishlist-empty">
                     <div className="empty-heart">♡</div>
@@ -79,7 +99,7 @@ function Wishlist() {
                 /* WISHLIST PRODUCTS */
                 <div className="wishlist-grid">
 
-                    {wishlistItems.map((item) => (
+                    {updatedWishlistItems.map((item) => (
 
                         <div className="wishlist-card" key={item.id}>
 
@@ -106,32 +126,45 @@ function Wishlist() {
                                 </p>
 
                                 <h2>{item.title}</h2>
+                                {item.isUnavailable && (
+                                    <p className="wishlist-out-stock">
+                                        Product Unavailable
+                                    </p>
+                                )}
 
                                 <p className="wishlist-price">
                                     ₹{Number(item.price).toLocaleString("en-IN")}
                                 </p>
 
                                 <p className={
-                                    item.stock > 0
-                                        ? "wishlist-stock"
-                                        : "wishlist-out-stock"
+                                    item.isUnavailable || item.stock <= 0
+                                        ? "wishlist-out-stock"
+                                        : "wishlist-stock"
                                 }>
-                                    {item.stock > 0
-                                        ? `✓ In Stock (${item.stock})`
-                                        : "Out of Stock"}
+                                    {item.isUnavailable
+                                        ? "Product Unavailable"
+                                        : item.stock > 0
+                                            ? `✓ In Stock (${item.stock})`
+                                            : "Out of Stock"}
                                 </p>
 
                                 {/* MOVE TO CART */}
                                 <button
                                     onClick={() => handleMoveToCart(item)}
-                                    disabled={item.stock <= 0 || isSaving}
+                                    disabled={
+                                        item.isUnavailable ||
+                                        item.stock <= 0 ||
+                                        isSaving
+                                    }
                                     className="wishlist-cart-btn"
                                 >
-                                    {isSaving
-                                        ? "Adding..."
-                                        : item.stock > 0
-                                            ? "Move to Cart →"
-                                            : "Out of Stock"}
+                                    {item.isUnavailable
+                                        ? "Unavailable"
+                                        : isSaving
+                                            ? "Adding..."
+                                            : item.stock > 0
+                                                ? "Move to Cart →"
+                                                : "Out of Stock"}
                                 </button>
 
                                 {/* REMOVE */}
