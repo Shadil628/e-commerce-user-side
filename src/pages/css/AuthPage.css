@@ -631,3 +631,60 @@
 .auth-password-toggle:active svg {
     transform: scale(0.92);
 }
+
+.auth-forgot-wrapper {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: -8px;
+    margin-bottom: 18px;
+}
+
+.auth-forgot-link,
+.auth-back-login {
+    border: none;
+    background: transparent;
+    color: #174D38;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.auth-forgot-link:hover,
+.auth-back-login:hover {
+    color: #12a875;
+}
+
+.auth-back-login {
+    font-size: inherit;
+}
+.auth-password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.auth-password-wrapper input {
+    width: 100%;
+    padding-right: 65px;
+}
+
+.auth-password-toggle {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    border: none;
+    background: transparent;
+
+    color: #174D38;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.auth-password-toggle:hover {
+    color: #12a875;
+}

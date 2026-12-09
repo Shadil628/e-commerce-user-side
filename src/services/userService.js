@@ -139,3 +139,30 @@ export const updateUserProfile = async (userId, profileData) => {
 
     return response.data;
 };
+// Reset password using registered email
+export const resetUserPassword = async (
+    email,
+    currentPassword,
+    newPassword
+) => {
+    const users = await getUsers();
+
+    const user = users.find(
+        (item) =>
+            item.email.toLowerCase() === email.trim().toLowerCase()
+    );
+
+    if (!user) {
+        throw new Error("No account found with this email.");
+    }
+
+    if (user.password !== currentPassword) {
+        throw new Error("Current password is incorrect.");
+    }
+
+    const response = await api.patch(`/users/${user.id}`, {
+        password: newPassword,
+    });
+
+    return response.data;
+};

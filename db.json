@@ -68,7 +68,7 @@
       ],
       "discount": 0,
       "discountedPrice": 55000,
-      "isArchived": true
+      "isArchived": false
     },
     {
       "id": "2",
@@ -1571,7 +1571,7 @@
     {
       "name": "admin",
       "email": "admin@gmail.com",
-      "password": "Admin@123",
+      "password": "Admin@1234",
       "addresses": [
         {
           "fullName": "admin",
