@@ -1571,7 +1571,7 @@
     {
       "name": "admin",
       "email": "admin@gmail.com",
-      "password": "Admin@1234",
+      "password": "Admin123",
       "addresses": [
         {
           "fullName": "admin",
@@ -2001,6 +2001,131 @@
           "discount": 0,
           "discountedPrice": 55000,
           "isArchived": true,
+          "selectedColor": "",
+          "quantity": 2
+        },
+        {
+          "id": "24",
+          "title": "MacBook Pro M4",
+          "brand": "Apple",
+          "price": 169900,
+          "category": "Laptops",
+          "description": "Apple MacBook Pro with M4 chip, Liquid Retina XDR display and 512GB SSD.",
+          "stock": 4,
+          "image": "https://imgs.search.brave.com/EE_8aJ_XrgCAtqV1kfY-KHUPCuoLduStJaPVT0gwHg4/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS1pay5jcm9tYS5j/b20vQ3JvbWElMjBB/c3NldHMvQ29tcHV0/ZXJzJTIwUGVyaXBo/ZXJhbHMvTGFwdG9w/L0ltYWdlcy8zMjQy/OThfMF9UMFJEZWJY/bkUucG5nP3VwZGF0/ZWRBdD0xNzgyOTk2/NjQyNTE0JnRyPXct/NDAw",
+          "colors": [
+            {
+              "name": "Space Black",
+              "hex": "#292929"
+            },
+            {
+              "name": "Silver",
+              "hex": "#C0C0C0"
+            }
+          ],
+          "storageOptions": [
+            {
+              "value": "512GB SSD",
+              "price": 169900,
+              "stock": 4
+            },
+            {
+              "value": "1TB SSD",
+              "price": null,
+              "stock": null
+            },
+            {
+              "value": "2TB SSD",
+              "price": null,
+              "stock": null
+            }
+          ],
+          "specifications": {
+            "Display": "14.2-inch Liquid Retina XDR",
+            "Resolution": "3024 x 1964",
+            "Refresh Rate": "ProMotion 120Hz",
+            "Processor": "Apple M4",
+            "Memory": "16GB Unified Memory",
+            "Camera": "12MP Center Stage",
+            "Battery Life": "Up to 24 Hours",
+            "Operating System": "macOS",
+            "Ports": "Thunderbolt, HDMI, SDXC, MagSafe 3"
+          },
+          "images": [
+            "https://imgs.search.brave.com/EE_8aJ_XrgCAtqV1kfY-KHUPCuoLduStJaPVT0gwHg4/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS1pay5jcm9tYS5j/b20vQ3JvbWElMjBB/c3NldHMvQ29tcHV0/ZXJzJTIwUGVyaXBo/ZXJhbHMvTGFwdG9w/L0ltYWdlcy8zMjQy/OThfMF9UMFJEZWJY/bkUucG5nP3VwZGF0/ZWRBdD0xNzgyOTk2/NjQyNTE0JnRyPXct/NDAw",
+            "https://rukminim2.flixcart.com/image/767/767/xif0q/computer/8/x/q/-original-imah697n3gngc8ag.jpeg?q=90",
+            "https://rukminim2.flixcart.com/image/767/767/xif0q/computer/n/r/v/-original-imah697namzx2mc6.jpeg?q=90",
+            "https://rukminim2.flixcart.com/image/767/767/xif0q/computer/4/t/j/-original-imah697nrp5jpuad.jpeg?q=90",
+            "https://rukminim2.flixcart.com/image/767/767/xif0q/computer/7/7/v/-original-imah697ngryen8tz.jpeg?q=90",
+            "https://rukminim2.flixcart.com/image/767/767/xif0q/computer/z/1/u/-original-imah697nvgymbc6u.jpeg?q=90",
+            "https://rukminim2.flixcart.com/image/767/767/xif0q/computer/j/8/t/-original-imah697nycbkpxuy.jpeg?q=90",
+            "https://rukminim2.flixcart.com/image/767/767/xif0q/computer/n/5/y/-original-imah697nupeg5a2x.jpeg?q=90"
+          ],
+          "discount": 0,
+          "discountedPrice": 0,
+          "isArchived": false,
+          "selectedColor": "",
+          "quantity": 1
+        },
+        {
+          "id": "16",
+          "title": "iPhone DUO",
+          "brand": "Apple",
+          "price": 299900,
+          "category": "Mobiles",
+          "description": "Apple iPhone Duo with 256GB storage and Foldable display.",
+          "stock": 10,
+          "image": "https://imgs.search.brave.com/XEKWdF-l8MKMx6thwRE1GsjHHyLbYiBisI_hE_0s6i8/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jZHNh/c3NldHMuYXBwbGUu/Y29tL2xpdmUvN1dV/QVMzNTAvaW1hZ2Vz/L3RlY2gtc3BlY3Mv/aXBob25lLWR1by5w/bmc",
+          "colors": [
+            {
+              "name": "Star White",
+              "hex": "#E8E7E3"
+            },
+            {
+              "name": "Night Sky",
+              "hex": "#202B3C"
+            }
+          ],
+          "storageOptions": [
+            {
+              "value": "256GB",
+              "price": 299900,
+              "stock": 10
+            },
+            {
+              "value": "512GB",
+              "price": 324900,
+              "stock": 3
+            },
+            {
+              "value": "1TB",
+              "price": 374900,
+              "stock": 1
+            },
+            {
+              "value": "2TB",
+              "price": 449900,
+              "stock": 2
+            }
+          ],
+          "specifications": {
+            "Display": "7.6-inch Super Retina XDR OLED",
+            "Processor": "Apple A20 Pro",
+            "Rear Camera": "48MP Main + 48MP Fusion Ultra Wide",
+            "Front Camera": "Center Stage Front Camera",
+            "Connectivity": "5G, Wi-Fi, Bluetooth",
+            "Operating System": "iOS 27",
+            "Water Resistance": "IP68"
+          },
+          "images": [
+            "https://imgs.search.brave.com/XEKWdF-l8MKMx6thwRE1GsjHHyLbYiBisI_hE_0s6i8/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jZHNh/c3NldHMuYXBwbGUu/Y29tL2xpdmUvN1dV/QVMzNTAvaW1hZ2Vz/L3RlY2gtc3BlY3Mv/aXBob25lLWR1by5w/bmc",
+            "https://imgs.search.brave.com/kir96y9pmznk06O-zOt3C1guduGAwCNkP76MBHjt4oo/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/YXBwbGUuY29tL3Yv/aXBob25lLWR1by9m/L2ltYWdlcy9vdmVy/dmlldy9tZWRpYS1o/ZXJvL2hlcm9fZW5k/ZnJhbWVfX2dkdDNs/M3NwYXFpZV9sYXJn/ZS5qcGc",
+            "https://imgs.search.brave.com/YA_tcAkYb8ptRRN9HeHfcUEHIT_Yt-KAIQCPcrxI-uw/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pbWFn/ZXMubWFjcnVtb3Jz/LmNvbS9hcnRpY2xl/LW5ldy8yMDI2LzA5/L2lwaG9uZS1kdW8t/aGVyby5qcGc",
+            "https://imgs.search.brave.com/ZiyoP2PSMGTviEnnBWyWwRvjrqkQjandPvVXImJvweA/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/YXBwbGUuY29tL3Yv/aXBob25lLWR1by9m/L2ltYWdlcy9vdmVy/dmlldy9jYW1lcmEv/aGVyb19yaWdodF9f/Z2s5cndoejRrZHFx/X2xhcmdlLmpwZw"
+          ],
+          "discount": 0,
+          "discountedPrice": 0,
+          "isArchived": false,
           "selectedColor": "",
           "quantity": 1
         }
